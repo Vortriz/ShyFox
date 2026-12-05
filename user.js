@@ -1,27 +1,17 @@
-// userchrome.css usercontent.css activate
+// Enable userChrome.css and userContent.css
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 
-// disable new sidebar
-user_pref("sidebar.revamp", false);
+// ShyFox customization toggles (false = default behavior; floating search is active unless disabled = true)
+user_pref("shyfox.larger.context.menu", false);
+user_pref("shyfox.disable.floating.search", false);
+user_pref("shyfox.disable.compact.unified.extensions", false);
+user_pref("shyfox.remove.window.controls", false);
+user_pref("shyfox.enable.ext.mono.toolbar.icons", false);
+user_pref("shyfox.enable.ext.mono.context.icons", false);
+user_pref("shyfox.enable.context.menu.icons", false);
+user_pref("shyfox.fill.accent.with.icons.fill.color", false);
+user_pref("shyfox.force.native.controls", false);
 
-// Fill SVG Color
-user_pref("svg.context-properties.content.enabled", true);
-
-// CSS's `:has()` selector 
-user_pref("layout.css.has-selector.enabled", true);
-
-// Integrated calculator at urlbar
-user_pref("browser.urlbar.suggest.calculator", true);
-
-// Integrated unit convertor at urlbar
-user_pref("browser.urlbar.unitConversion.enabled", true);
-
-// Trim  URL
-user_pref("browser.urlbar.trimHttps", true);
-user_pref("browser.urlbar.trimURLs", true);
-
-// GTK rounded corners
+// Linux / GTK helpers (window bottom corner rounding & Sidebery drag-n-drop fix)
 user_pref("widget.gtk.rounded-bottom-corners.enabled", true);
-
-// Who is bogus? (fixes Sidebery tab dragging on Linux)
 user_pref("widget.gtk.ignore-bogus-leave-notify", 1);

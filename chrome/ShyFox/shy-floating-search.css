@@ -1,52 +1,221 @@
-/*== ShyFox Floating Search =========================================================================================================================
+/*== ShyFox Floating Search ==========================================================================================
 
-Cool floating search panel
-
-
+Centered floating #urlbar overlay with unified width across #urlbar, #urlbar-background/.urlbar-background,
+.urlbar-input-container, and .urlbarView:popover-open.
+Controlled by `shyfox.disable.floating.search` (default false in user.js = floating search enabled).
 */
 
-/* about:config setting */
-@media not (-moz-bool-pref: "shyfox.disable.floating.search") { 
-  
-  /* styles for urlbar */
-  #urlbar[breakout-extend]{
-
-    #urlbar-input {font-size: 23.5px !important;}
-    #urlbar-input-container, .urlbar-input-container {height: 50px !important;}
-    #urlbar-background {border-radius: var(--bigger-rounding) !important;}
-
-    #urlbar-input-container, .urlbar-input-container {
-      & > :is(box, image){
-        height: 28px !important;
-        margin-block: calc((50px - 28px) / 4) !important;
-      }
+@supports not -moz-bool-pref("shyfox.disable.floating.search") {
+  /* Full-viewport backdrop inside body's stacking context (above #browser/#sidebar, below #navigator-toolbox/#urlbar) */
+  #main-window:not([customizing]):is(
+    :has(#urlbar:is([focused], [open], [breakout-extend], [popover-open], :popover-open)),
+    :has(#urlbar .urlbarView:popover-open)
+  ) {
+    & > body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 998;
+      pointer-events: none;
+      background-color: color-mix(in srgb, var(--bg-col) 75%, transparent);
     }
 
+    #navigator-toolbox,
+    #nav-bar {
+      z-index: 999 !important;
+      overflow: visible !important;
+    }
+
+    #nav-bar-customization-target > #urlbar-container {
+      opacity: 1 !important;
+      transition: none !important;
+    }
+  }
+
+  /* Clear any native popover ::backdrop box */
+  #urlbar::backdrop,
+  #urlbar :popover-open::backdrop,
+  .urlbarView:popover-open::backdrop {
+    display: none !important;
+    background: transparent !important;
+  }
+
+  #main-window:not([customizing])
+    #urlbar:is([focused], [open], [breakout-extend], [popover-open], :popover-open, :has(.urlbarView:popover-open)) {
+    --urlbar-floating-radius: var(--border-radius-medium, 12px);
+    --urlbar-floating-border: 1px solid var(--chrome-content-separator-color, color-mix(in srgb, var(--bt-col) 18%, transparent));
+    --urlbar-floating-shadow: 0 0 32px 0 rgba(0, 0, 0, 0.55);
+
+    --urlbar-height: 50px !important;
+    --urlbar-input-container-padding: 7px !important;
+    --urlbar-basic-component-size: 36px !important;
+    --urlbar-icon-padding: 10px !important;
+    --urlbar-component-gap: 6px !important;
+
+    /* Unify radii, overhang, and margins so #urlbar, background, input container, and .urlbarView share identical width */
+    --urlbar-border-radius: var(--urlbar-floating-radius) !important;
+    --urlbarview-border-radius: var(--urlbar-floating-radius) !important;
+    --urlbar-inner-border-radius: calc(var(--urlbar-floating-radius) - 4px) !important;
+    --urlbar-background-border-radius: var(--urlbar-floating-radius) !important;
+    --urlbar-background-border-top-radius-open: var(--urlbar-floating-radius) !important;
+    --urlbar-background-overhang-open: 0px !important;
+    --urlbarview-margin-inline: 0px !important;
+    --urlbarview-margin-block: 0px !important;
+    --urlbarview-joint-background-outset-inline: 0px !important;
+    --urlbarview-joint-background-outset-block: 0px !important;
+    --urlbar-background-border: var(--urlbar-floating-border) !important;
+    --urlbar-background-border-open: var(--urlbar-floating-border) !important;
+    --urlbar-background-border-focused: var(--urlbar-floating-border) !important;
+    --urlbar-background-box-shadow-open: var(--urlbar-floating-shadow) !important;
+
+    box-sizing: border-box !important;
     position: fixed !important;
     z-index: 999999 !important;
 
-    bottom: auto !important;
     top: 20vh !important;
+    bottom: auto !important;
+    inset-inline: 0 !important;
+    margin-inline: auto !important;
+    margin-block: 0 !important;
+    width: min(64vw, 960px) !important;
+    min-width: min(64vw, 960px) !important;
+    max-width: calc(100vw - 4vw) !important;
+    height: auto !important;
+    min-height: 50px !important;
+    max-height: none !important;
+    transform: none !important;
 
-    left: 18vw !important;
-    right: 18vw !important;
-    width: 64vw !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
 
-    /* cool translucent background */
-    &:before{
-      content: "";
-      position: fixed;
-      pointer-events: none;
-      border-radius: var(--rounding);
-
-      width: 100vw;
-      height: 100vh;
-
-      top: 0px;
-      left: 0px;
-
-      background-color: color-mix(in srgb, var(--bg-col) 80%, transparent);
+    &::before {
+      content: none !important;
     }
-  } 
-}
 
+    > .urlbar-input-container {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      margin-inline: 0 !important;
+      min-height: 50px !important;
+      height: 50px !important;
+      padding-inline: var(--urlbar-input-container-padding) !important;
+      padding-block: 0 !important;
+      column-gap: var(--urlbar-component-gap) !important;
+      align-items: center !important;
+      border-radius: var(--urlbar-floating-radius) !important;
+      outline: none !important;
+    }
+
+    /* Prevent .searchmode-switcher (Google switcher pill) and adjacent pills from squishing or shifting */
+    #identity-box,
+    #trust-icon-container,
+    #tracking-protection-icon-container,
+    #urlbar-label-box,
+    #urlbar-search-mode-indicator,
+    .searchmode-switcher,
+    #page-action-buttons,
+    .urlbar-go-button {
+      height: var(--urlbar-basic-component-size) !important;
+      min-height: var(--urlbar-basic-component-size) !important;
+      align-self: center !important;
+      flex-shrink: 0 !important;
+    }
+
+    .searchmode-switcher {
+      min-width: max-content !important;
+      --button-padding: 0 10px !important;
+      --button-min-height: 100% !important;
+      --button-border-radius: var(--urlbar-inner-border-radius) !important;
+      font-size: 13px !important;
+      line-height: normal !important;
+
+      > .searchmode-switcher-content {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        white-space: nowrap !important;
+      }
+
+      .searchmode-switcher-dropmarker {
+        width: 12px !important;
+        height: 12px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .searchmode-switcher-title,
+      .searchmode-switcher-close {
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    #urlbar-search-mode-indicator {
+      padding-inline: 10px 8px !important;
+      border-radius: var(--urlbar-inner-border-radius) !important;
+      font-size: 13px !important;
+      gap: 6px !important;
+    }
+
+    #urlbar-input {
+      font-size: 23.5px !important;
+      line-height: 50px !important;
+    }
+
+    /* Unified surface & seamless non-overlapping symmetric outer shadow across closed and popover-open states */
+    > .urlbar-background,
+    > #urlbar-background {
+      box-sizing: border-box !important;
+      inset-inline: 0 !important;
+      margin-inline: 0 !important;
+    }
+
+    &:not([popover-open], :popover-open, :has(.urlbarView:popover-open)) {
+      > .urlbar-background,
+      > #urlbar-background {
+        inset: 0 !important;
+        border: var(--urlbar-floating-border) !important;
+        border-radius: var(--urlbar-floating-radius) !important;
+        box-shadow: none !important;
+      }
+
+      filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.55)) !important;
+    }
+
+    &:is([popover-open], :popover-open, :has(.urlbarView:popover-open)) {
+      filter: none !important;
+
+      > .urlbar-background,
+      > #urlbar-background {
+        inset: 0 0 calc(-1 * var(--urlbar-joint-background-overlap)) 0 !important;
+        border: var(--urlbar-floating-border) !important;
+        border-bottom: none !important;
+        border-radius: var(--urlbar-floating-radius) var(--urlbar-floating-radius) 0 0 !important;
+        box-shadow: var(--urlbar-floating-shadow) !important;
+        clip-path: inset(-48px -48px var(--urlbar-joint-background-overlap) -48px) !important;
+      }
+    }
+
+    > .urlbarView:popover-open {
+      box-sizing: border-box !important;
+      inset-inline: 0 !important;
+      justify-self: stretch !important;
+      margin: 0 !important;
+      width: auto !important;
+      max-height: 55vh !important;
+
+      > .urlbarView-background {
+        box-sizing: border-box !important;
+        inset-inline: 0 !important;
+        inset-block: calc(-1 * var(--urlbar-joint-background-overlap)) 0 !important;
+        margin: 0 !important;
+        border: var(--urlbar-floating-border) !important;
+        border-top: none !important;
+        border-radius: 0 0 var(--urlbar-floating-radius) var(--urlbar-floating-radius) !important;
+        box-shadow: var(--urlbar-floating-shadow) !important;
+        clip-path: inset(var(--urlbar-joint-background-overlap) -48px -48px -48px) !important;
+      }
+    }
+  }
+}
