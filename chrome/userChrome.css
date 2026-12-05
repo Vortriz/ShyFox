@@ -13,6 +13,6 @@
 
 /* Hide Bookmarks Toolbar so no empty floating pill appears above Sidebery */
 #PersonalToolbar {
-  display: none !important;
-  visibility: collapse !important;
+    display: none !important;
+    visibility: collapse !important;
 }

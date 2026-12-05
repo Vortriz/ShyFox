@@ -6,8 +6,11 @@ Right-edge vertical toolbar constructed from #TabsToolbar, #PanelUI-menu-button,
 */
 
 /* Reserve right viewport margin when toolbar is docked and visible */
-#main-window:not(:is([titlepreface*="​"], [titlepreface*="‍"])):not([popup-window], [chromehidden~="toolbar"]):not([inDOMFullscreen="true"]) {
-  --right-margin: var(--toolbar-button-wdt);
+#main-window:not(:is([titlepreface*="​"], [titlepreface*="‍"])):not(
+        [popup-window],
+        [chromehidden~="toolbar"]
+    ):not([inDOMFullscreen="true"]) {
+    --right-margin: var(--toolbar-button-wdt);
 }
 
 /* Hide native horizontal tabs and chrome indicators replaced by Sidebery / ShyFox */
@@ -16,7 +19,7 @@ Right-edge vertical toolbar constructed from #TabsToolbar, #PanelUI-menu-button,
 #private-browsing-indicator-with-label,
 .private-browsing-indicator-button,
 .titlebar-spacer {
-  display: none;
+    display: none;
 }
 
 /*
@@ -24,114 +27,119 @@ Right-edge vertical toolbar constructed from #TabsToolbar, #PanelUI-menu-button,
 */
 
 #TabsToolbar {
-  position: fixed;
-  z-index: 2 !important;
-  width: var(--toolbar-button-wdt);
-  right: 0px;
-  transition: var(--transition) !important;
-  anchor-name: --shy-right-toolbar;
-  top: 0;
-  bottom: 0;
-  margin-block: auto;
-  height: fit-content;
-  max-height: calc(100vh - var(--top-margin) - var(--bottom-margin) - var(--margin) * 2);
-  box-sizing: border-box !important;
-  background-color: transparent !important;
-  padding-top: calc(var(--toolbar-item-hgt) * 2 + 3px) !important;
-  padding-bottom: 3px !important;
+    position: fixed;
+    z-index: 2 !important;
+    width: var(--toolbar-button-wdt);
+    right: 0px;
+    transition: var(--transition) !important;
+    anchor-name: --shy-right-toolbar;
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
+    height: fit-content;
+    max-height: calc(
+        100vh - var(--top-margin) - var(--bottom-margin) - var(--margin) * 2
+    );
+    box-sizing: border-box !important;
+    background-color: transparent !important;
+    padding-top: calc(var(--toolbar-item-hgt) * 2 + 3px) !important;
+    padding-bottom: 3px !important;
 }
 
 /* AppMenu (hamburger) & Unified Extensions buttons aligned at top of centered right bar */
 #PanelUI-menu-button,
 #unified-extensions-button {
-  position: fixed;
-  z-index: 5 !important;
-  width: var(--toolbar-button-wdt);
-  right: 0px;
-  transition: var(--transition) !important;
-  position-anchor: --shy-right-toolbar;
-  bottom: auto;
-  padding-inline: 0 !important;
-  min-height: var(--toolbar-item-hgt) !important;
-  min-width: var(--toolbar-button-wdt) !important;
+    position: fixed;
+    z-index: 5 !important;
+    width: var(--toolbar-button-wdt);
+    right: 0px;
+    transition: var(--transition) !important;
+    position-anchor: --shy-right-toolbar;
+    bottom: auto;
+    padding-inline: 0 !important;
+    min-height: var(--toolbar-item-hgt) !important;
+    min-width: var(--toolbar-button-wdt) !important;
 }
 
 #PanelUI-menu-button {
-  top: calc(anchor(top) + 3px);
+    top: calc(anchor(top) + 3px);
 
-  .toolbarbutton-badge-stack {
-    padding: var(--toolbarbutton-padding-inner, 8px) !important;
-  }
+    .toolbarbutton-badge-stack {
+        padding: var(--toolbarbutton-padding-inner, 8px) !important;
+    }
 }
 
 #unified-extensions-button {
-  top: calc(anchor(top) + var(--toolbar-item-hgt) + 3px);
-  opacity: 1 !important;
+    top: calc(anchor(top) + var(--toolbar-item-hgt) + 3px);
+    opacity: 1 !important;
 
-  & > .toolbarbutton-icon {
-    width: var(--toolbarbutton-icon-size, 32px) !important;
-    height: var(--toolbarbutton-icon-size, 32px) !important;
-    padding: var(--toolbarbutton-padding-inner, 8px) !important;
-    border-radius: var(--toolbarbutton-border-radius, var(--rounding)) !important;
-  }
+    & > .toolbarbutton-icon {
+        width: var(--toolbarbutton-icon-size, 32px) !important;
+        height: var(--toolbarbutton-icon-size, 32px) !important;
+        padding: var(--toolbarbutton-padding-inner, 8px) !important;
+        border-radius: var(
+            --toolbarbutton-border-radius,
+            var(--rounding)
+        ) !important;
+    }
 }
 
 /* Vertical flex stack for toolbar items */
 #TabsToolbar-customization-target {
-  position: relative !important;
-  opacity: var(--dyn-opct);
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  align-items: center !important;
-  width: var(--toolbar-button-wdt) !important;
-  height: fit-content !important;
-
-  & > * {
-    padding: 3px !important;
-  }
-
-  #PlacesToolbar {
-    width: 40px !important;
-  }
-
-  /* Vertical searchbar inside right toolbar */
-  --searchbar-hgt: 170px;
-  #search-container {
-    margin-inline: 0px !important;
-    margin-block: 2px !important;
-    padding: 0px 5px !important;
-    min-width: var(--toolbar-button-wdt) !important;
+    position: relative !important;
+    opacity: var(--dyn-opct);
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
     width: var(--toolbar-button-wdt) !important;
-    min-height: var(--toolbar-item-hgt) !important;
-    max-height: var(--searchbar-hgt) !important;
+    height: fit-content !important;
 
-    #searchbar,
-    #searchbar-new {
-      height: var(--searchbar-hgt) !important;
+    & > * {
+        padding: 3px !important;
     }
 
-    .searchbar-search-button,
-    .search-go-container {
-      position: absolute;
-    }
-    .searchbar-search-button {
-      margin-top: 5px !important;
-    }
-    .search-go-container {
-      margin-top: calc(var(--searchbar-hgt) - 33px) !important;
-      margin-left: 1.5px !important;
+    #PlacesToolbar {
+        width: 40px !important;
     }
 
-    .searchbar-textbox,
-    #searchbar-new .urlbar-input {
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-      padding-inline-start: 25px !important;
-      padding-inline-end: 35px !important;
-      cursor: vertical-text !important;
+    /* Vertical searchbar inside right toolbar */
+    --searchbar-hgt: 170px;
+    #search-container {
+        margin-inline: 0px !important;
+        margin-block: 2px !important;
+        padding: 0px 5px !important;
+        min-width: var(--toolbar-button-wdt) !important;
+        width: var(--toolbar-button-wdt) !important;
+        min-height: var(--toolbar-item-hgt) !important;
+        max-height: var(--searchbar-hgt) !important;
+
+        #searchbar,
+        #searchbar-new {
+            height: var(--searchbar-hgt) !important;
+        }
+
+        .searchbar-search-button,
+        .search-go-container {
+            position: absolute;
+        }
+        .searchbar-search-button {
+            margin-top: 5px !important;
+        }
+        .search-go-container {
+            margin-top: calc(var(--searchbar-hgt) - 33px) !important;
+            margin-left: 1.5px !important;
+        }
+
+        .searchbar-textbox,
+        #searchbar-new .urlbar-input {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            padding-inline-start: 25px !important;
+            padding-inline-end: 35px !important;
+            cursor: vertical-text !important;
+        }
     }
-  }
 }
 
 /*
@@ -139,116 +147,140 @@ Right-edge vertical toolbar constructed from #TabsToolbar, #PanelUI-menu-button,
 */
 
 #main-window:is([titlepreface*="​"], [titlepreface*="‍"]):not([customizing]) {
-  #TabsToolbar,
-  #PanelUI-menu-button,
-  #unified-extensions-button {
-    right: calc(var(--right-margin) + var(--panel-hide-ldg) - var(--toolbar-button-wdt));
-  }
-
-  #TabsToolbar {
-    z-index: 3 !important;
-    overflow: visible !important;
-    -moz-window-dragging: no-drag !important;
-    border-radius: var(--big-rounding);
-
-    /* Invisible hover hitbox covering the right edge trigger zone and expanded gap */
-    &::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      background-color: var(--debug-col);
-      width: calc(100% + var(--right-margin) + var(--margin) + var(--panel-hide-ldg));
-      height: 100%;
-      left: 0px;
-      top: 0px;
-      -moz-window-dragging: no-drag !important;
-    }
-
-    /* Vertically centered right edge indicator bar matching centered #TabsToolbar height */
-    &::after {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      transition: var(--transition);
-      right: calc(100% - var(--panel-hide-ldg) - var(--margin) + var(--hide-bar-padding));
-      width: calc(var(--margin) - var(--hide-bar-padding) * 2);
-      height: calc(100% - var(--hide-bar-wdt-pad));
-      top: calc(var(--hide-bar-wdt-pad) / 2);
-      border-radius: var(--rounding);
-      background-color: var(--bt-col);
-      opacity: var(--hide-bar-opct);
-      -moz-window-dragging: no-drag !important;
-    }
-  }
-
-  :is(#PanelUI-menu-button, #unified-extensions-button) > *,
-  #TabsToolbar-customization-target > *:not(#tabbrowser-tabs) {
-    transition: var(--transition) !important;
-    opacity: 0;
-  }
-
-  #TabsToolbar-customization-target {
-    toolbarspring {
-      background-color: color-mix(in srgb, var(--bt-col) 15%, var(--debug-col-2)) !important;
-      border-radius: var(--rounding) !important;
-      max-height: 1px !important;
-      padding: 1px !important;
-      scale: 0.75;
-    }
-
-    & > *:not(#tabbrowser-tabs) {
-      max-width: var(--toolbar-button-wdt) !important;
-    }
-  }
-
-  /* Reveal toolbar on hover, focus, or open popup (disabled in Clean Mode) */
-  &:not([titlepreface*="‍"]):is(
-    :has(#TabsToolbar:hover):not(:has(.titlebar-buttonbox-container:hover)),
-    :has(#TabsToolbar:focus-within),
-    :has(#TabsToolbar-customization-target *:not(#firefox-view-button, tab):is([open], [aria-expanded="true"])),
-    :has(#TabsToolbar-customization-target :is(#searchbar, #searchbar-new):focus-within),
-    :has(#PanelUI-menu-button:is([open], :hover, :focus-within)),
-    :has(#unified-extensions-button:is([open], :hover, :focus-within))
-  ) {
     #TabsToolbar,
     #PanelUI-menu-button,
     #unified-extensions-button {
-      right: calc(var(--right-margin) + var(--margin));
-
-      & > *:not(.titlebar-buttonbox-container),
-      #TabsToolbar-customization-target > * {
-        opacity: 1 !important;
-      }
+        right: calc(
+            var(--right-margin) + var(--panel-hide-ldg) -
+                var(--toolbar-button-wdt)
+        );
     }
 
     #TabsToolbar {
-      width: calc(var(--toolbar-button-wdt) + 4px) !important;
-      padding-right: 0px !important;
-      background-color: var(--tb-col) !important;
-      border: var(--outline) !important;
-      outline: var(--shadow) !important;
+        z-index: 3 !important;
+        overflow: visible !important;
+        -moz-window-dragging: no-drag !important;
+        border-radius: var(--big-rounding);
 
-      &::after {
+        /* Invisible hover hitbox covering the right edge trigger zone and expanded gap */
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            background-color: var(--debug-col);
+            width: calc(
+                100% + var(--right-margin) + var(--margin) +
+                    var(--panel-hide-ldg)
+            );
+            height: 100%;
+            left: 0px;
+            top: 0px;
+            -moz-window-dragging: no-drag !important;
+        }
+
+        /* Vertically centered right edge indicator bar matching centered #TabsToolbar height */
+        &::after {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            transition: var(--transition);
+            right: calc(
+                100% - var(--panel-hide-ldg) - var(--margin) +
+                    var(--hide-bar-padding)
+            );
+            width: calc(var(--margin) - var(--hide-bar-padding) * 2);
+            height: calc(100% - var(--hide-bar-wdt-pad));
+            top: calc(var(--hide-bar-wdt-pad) / 2);
+            border-radius: var(--rounding);
+            background-color: var(--bt-col);
+            opacity: var(--hide-bar-opct);
+            -moz-window-dragging: no-drag !important;
+        }
+    }
+
+    :is(#PanelUI-menu-button, #unified-extensions-button) > *,
+    #TabsToolbar-customization-target > *:not(#tabbrowser-tabs) {
+        transition: var(--transition) !important;
         opacity: 0;
-      }
     }
 
-    #PanelUI-menu-button,
-    #unified-extensions-button {
-      margin-right: 2px !important;
-    }
-  }
+    #TabsToolbar-customization-target {
+        toolbarspring {
+            background-color: color-mix(
+                in srgb,
+                var(--bt-col) 15%,
+                var(--debug-col-2)
+            ) !important;
+            border-radius: var(--rounding) !important;
+            max-height: 1px !important;
+            padding: 1px !important;
+            scale: 0.75;
+        }
 
-  /* Downloads progress indicator bar */
-  &:has(#downloads-button[progress="true"]) {
-    #TabsToolbar::after {
-      background: linear-gradient(
-        to top,
-        var(--shy-color) 0 var(--shy-download-pcent),
-        var(--bt-col) var(--shy-download-pcent) 100%
-      ) !important;
+        & > *:not(#tabbrowser-tabs) {
+            max-width: var(--toolbar-button-wdt) !important;
+        }
     }
-  }
+
+    /* Reveal toolbar on hover, focus, or open popup (disabled in Clean Mode) */
+    &:not([titlepreface*="‍"]):is(
+            :has(#TabsToolbar:hover):not(
+                :has(.titlebar-buttonbox-container:hover)
+            ),
+            :has(#TabsToolbar:focus-within),
+            :has(
+                #TabsToolbar-customization-target
+                    *:not(#firefox-view-button, tab):is(
+                        [open],
+                        [aria-expanded="true"]
+                    )
+            ),
+            :has(
+                #TabsToolbar-customization-target
+                    :is(#searchbar, #searchbar-new):focus-within
+            ),
+            :has(#PanelUI-menu-button:is([open], :hover, :focus-within)),
+            :has(#unified-extensions-button:is([open], :hover, :focus-within))
+        ) {
+        #TabsToolbar,
+        #PanelUI-menu-button,
+        #unified-extensions-button {
+            right: calc(var(--right-margin) + var(--margin));
+
+            & > *:not(.titlebar-buttonbox-container),
+            #TabsToolbar-customization-target > * {
+                opacity: 1 !important;
+            }
+        }
+
+        #TabsToolbar {
+            width: calc(var(--toolbar-button-wdt) + 4px) !important;
+            padding-right: 0px !important;
+            background-color: var(--tb-col) !important;
+            border: var(--outline) !important;
+            outline: var(--shadow) !important;
+
+            &::after {
+                opacity: 0;
+            }
+        }
+
+        #PanelUI-menu-button,
+        #unified-extensions-button {
+            margin-right: 2px !important;
+        }
+    }
+
+    /* Downloads progress indicator bar */
+    &:has(#downloads-button[progress="true"]) {
+        #TabsToolbar::after {
+            background: linear-gradient(
+                to top,
+                var(--shy-color) 0 var(--shy-download-pcent),
+                var(--bt-col) var(--shy-download-pcent) 100%
+            ) !important;
+        }
+    }
 }
 
 /*
@@ -256,42 +288,42 @@ Right-edge vertical toolbar constructed from #TabsToolbar, #PanelUI-menu-button,
 */
 
 #main-window[customizing] {
-  #TabsToolbar {
-    min-width: 0px !important;
-    top: 50px !important;
-    bottom: 10px !important;
-    right: 10px !important;
-    margin-block: 0 !important;
-    height: auto !important;
-    max-height: none !important;
-    border-radius: var(--big-rounding) !important;
-    background-color: var(--bg-col) !important;
-  }
-
-  #PanelUI-menu-button,
-  #unified-extensions-button {
-    position-anchor: none !important;
-    right: 10px !important;
-  }
-
-  #PanelUI-menu-button {
-    top: 50px !important;
-  }
-
-  #TabsToolbar-customization-target toolbarpaletteitem {
-    width: 46px !important;
-  }
-  #wrapper-search-container {
-    max-height: var(--searchbar-hgt) !important;
-  }
-  #wrapper-unified-extensions-button {
-    opacity: 1 !important;
-  }
-
-  #unified-extensions-button {
-    top: 90px !important;
-    .toolbarbutton-icon {
-      opacity: 0.5 !important;
+    #TabsToolbar {
+        min-width: 0px !important;
+        top: 50px !important;
+        bottom: 10px !important;
+        right: 10px !important;
+        margin-block: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        border-radius: var(--big-rounding) !important;
+        background-color: var(--bg-col) !important;
     }
-  }
+
+    #PanelUI-menu-button,
+    #unified-extensions-button {
+        position-anchor: none !important;
+        right: 10px !important;
+    }
+
+    #PanelUI-menu-button {
+        top: 50px !important;
+    }
+
+    #TabsToolbar-customization-target toolbarpaletteitem {
+        width: 46px !important;
+    }
+    #wrapper-search-container {
+        max-height: var(--searchbar-hgt) !important;
+    }
+    #wrapper-unified-extensions-button {
+        opacity: 1 !important;
+    }
+
+    #unified-extensions-button {
+        top: 90px !important;
+        .toolbarbutton-icon {
+            opacity: 0.5 !important;
+        }
+    }
 }

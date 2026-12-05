@@ -8,21 +8,21 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
 /* Nova embeds titlebar-items.inc.xhtml in #toolbar-menubar, #TabsToolbar, AND #nav-bar; keep only #toolbar-menubar's */
 #TabsToolbar .titlebar-buttonbox-container,
 #nav-bar .titlebar-buttonbox-container {
-  display: none !important;
+    display: none !important;
 }
 
 #toolbar-menubar .titlebar-buttonbox-container {
-  display: flex !important;
-  position: fixed !important;
-  overflow: clip !important;
-  z-index: -1 !important;
-  transition: var(--transition) !important;
-  right: 0px;
-  top: 8px;
-
-  & * {
+    display: flex !important;
+    position: fixed !important;
+    overflow: clip !important;
+    z-index: -1 !important;
     transition: var(--transition) !important;
-  }
+    right: 0px;
+    top: 8px;
+
+    & * {
+        transition: var(--transition) !important;
+    }
 }
 
 /*
@@ -30,37 +30,25 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
 */
 
 :root {
-  --buttonbox-right-wdt: var(--window-control-wdt);
-  --buttonbox-right-hgt: 35px;
+    --buttonbox-right-wdt: var(--window-control-wdt);
+    --buttonbox-right-hgt: 35px;
 
-  --buttonbox-left-wdt: 0px;
-  --buttonbox-left-hgt: 0px;
+    --buttonbox-left-wdt: 0px;
+    --buttonbox-left-hgt: 0px;
 
-  --nav-rgt-btnbx-margin: var(--margin);
-  --nav-rgt-btnbx-button: var(--toolbar-button-wdt);
+    --nav-rgt-btnbx-margin: var(--margin);
+    --nav-rgt-btnbx-button: var(--toolbar-button-wdt);
 
-  --nav-lft-btnbx-margin: 0px;
-  --nav-lft-btnbx-button: 0px;
+    --nav-lft-btnbx-margin: 0px;
+    --nav-lft-btnbx-button: 0px;
 }
 
 /* Remove window controls in fullscreen or Clean Mode */
-#main-window:is([inFullscreen], [sizemode="fullscreen"], [titlepreface*="‍"]:not([customizing])) {
-  --window-control-wdt: 0px !important;
-  --buttonbox-left-hgt: 0px !important;
-  --buttonbox-right-hgt: 0px !important;
-  --nav-rgt-btnbx-margin: 0px !important;
-  --nav-rgt-btnbx-button: 0px !important;
-  --nav-lft-btnbx-margin: 0px !important;
-  --nav-lft-btnbx-button: 0px !important;
-
-  .titlebar-buttonbox-container {
-    display: none !important;
-  }
-}
-
-/* Remove window controls via about:config toggle */
-@supports -moz-bool-pref("shyfox.remove.window.controls") {
-  #main-window {
+#main-window:is(
+    [inFullscreen],
+    [sizemode="fullscreen"],
+    [titlepreface*="‍"]:not([customizing])
+) {
     --window-control-wdt: 0px !important;
     --buttonbox-left-hgt: 0px !important;
     --buttonbox-right-hgt: 0px !important;
@@ -70,9 +58,25 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
     --nav-lft-btnbx-button: 0px !important;
 
     .titlebar-buttonbox-container {
-      display: none !important;
+        display: none !important;
     }
-  }
+}
+
+/* Remove window controls via about:config toggle */
+@supports -moz-bool-pref("shyfox.remove.window.controls") {
+    #main-window {
+        --window-control-wdt: 0px !important;
+        --buttonbox-left-hgt: 0px !important;
+        --buttonbox-right-hgt: 0px !important;
+        --nav-rgt-btnbx-margin: 0px !important;
+        --nav-rgt-btnbx-button: 0px !important;
+        --nav-lft-btnbx-margin: 0px !important;
+        --nav-lft-btnbx-button: 0px !important;
+
+        .titlebar-buttonbox-container {
+            display: none !important;
+        }
+    }
 }
 
 /*
@@ -81,163 +85,184 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
 
 /* Fallback */
 :root {
-  --window-control-wdt: var(--window-controls-size, 140px);
+    --window-control-wdt: var(--window-controls-size, 140px);
 }
 
 /* Windows */
 @media (-moz-platform: windows) {
-  :root {
-    --window-control-wdt: var(--window-controls-size, 138px);
-  }
-
-  .titlebar-buttonbox-container {
-    top: 0px;
-    height: var(--toolbar-item-hgt);
-  }
-
-  /* Compact border controls when both top & right panels are hidden */
-  #main-window[titlepreface*="​"][titlepreface*="‌"] {
-    .titlebar-button {
-      padding: calc(var(--margin) / 2) 15px !important;
+    :root {
+        --window-control-wdt: var(--window-controls-size, 138px);
     }
-    .titlebar-buttonbox-container {
-      height: var(--margin) !important;
-      top: 0px;
-      opacity: calc(var(--hide-bar-opct) / 2);
-      &:hover {
-        opacity: 1;
-      }
-    }
-  }
-
-  /* Vertical orientation when right toolbar is shown & navbar hidden */
-  #main-window:not([titlepreface*="​"])[titlepreface*="‌"]:not([customizing]) {
-    --buttonbox-left-wdt: 0px !important;
-    --buttonbox-right-hgt: 85px;
 
     .titlebar-buttonbox-container {
-      height: 85px;
+        top: 0px;
+        height: var(--toolbar-item-hgt);
     }
-    .titlebar-buttonbox {
-      display: flex;
-      flex-direction: column-reverse;
+
+    /* Compact border controls when both top & right panels are hidden */
+    #main-window[titlepreface*="​"][titlepreface*="‌"] {
+        .titlebar-button {
+            padding: calc(var(--margin) / 2) 15px !important;
+        }
+        .titlebar-buttonbox-container {
+            height: var(--margin) !important;
+            top: 0px;
+            opacity: calc(var(--hide-bar-opct) / 2);
+            &:hover {
+                opacity: 1;
+            }
+        }
     }
-  }
+
+    /* Vertical orientation when right toolbar is shown & navbar hidden */
+    #main-window:not([titlepreface*="​"])[titlepreface*="‌"]:not(
+            [customizing]
+        ) {
+        --buttonbox-left-wdt: 0px !important;
+        --buttonbox-right-hgt: 85px;
+
+        .titlebar-buttonbox-container {
+            height: 85px;
+        }
+        .titlebar-buttonbox {
+            display: flex;
+            flex-direction: column-reverse;
+        }
+    }
 }
 
 /* Linux (GTK / Nova -moz-symbolic-icon) */
 :root {
-  --window-control-gtk-max-wdt: 0px;
-  --window-control-gtk-min-wdt: 0px;
+    --window-control-gtk-max-wdt: 0px;
+    --window-control-gtk-min-wdt: 0px;
 }
 
 @media (-moz-gtk-csd-maximize-button) {
-  :root {
-    --window-control-gtk-max-wdt: 40px;
-  }
+    :root {
+        --window-control-gtk-max-wdt: 40px;
+    }
 }
 @media (-moz-gtk-csd-minimize-button) {
-  :root {
-    --window-control-gtk-min-wdt: 40px;
-  }
+    :root {
+        --window-control-gtk-min-wdt: 40px;
+    }
 }
 
 @media (-moz-gtk-csd-available) {
-  :root {
-    --window-control-wdt: calc(40px + var(--window-control-gtk-min-wdt) + var(--window-control-gtk-max-wdt));
-  }
-
-  .titlebar-button {
-    margin-inline: 8px !important;
-    padding: 0 !important;
-  }
-
-  @supports not -moz-bool-pref("shyfox.force.native.controls") {
-    .titlebar-button > .toolbarbutton-icon {
-      appearance: none !important;
-      background-color: color-mix(in srgb, currentColor 5%, transparent);
-      border-radius: var(--border-radius-circle, 100%);
-      padding: 4px !important;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: var(--icon-size-small, 16px);
-      -moz-context-properties: fill, stroke;
-      fill: currentColor;
-      stroke: currentColor;
+    :root {
+        --window-control-wdt: calc(
+            40px + var(--window-control-gtk-min-wdt) +
+                var(--window-control-gtk-max-wdt)
+        );
     }
 
-    .titlebar-button:hover > .toolbarbutton-icon {
-      background-color: color-mix(in srgb, currentColor 15%, transparent);
+    .titlebar-button {
+        margin-inline: 8px !important;
+        padding: 0 !important;
     }
 
-    .titlebar-close > .toolbarbutton-icon   { background-image: url("../icons/gtk-window-close-symbolic.svg") !important; }
-    .titlebar-min > .toolbarbutton-icon     { background-image: url("../icons/gtk-window-minimize-symbolic.svg") !important; }
-    .titlebar-max > .toolbarbutton-icon     { background-image: url("../icons/gtk-window-maximize-symbolic.svg") !important; }
-    .titlebar-restore > .toolbarbutton-icon { background-image: url("../icons/gtk-window-restore-symbolic.svg") !important; }
-  }
+    @supports not -moz-bool-pref("shyfox.force.native.controls") {
+        .titlebar-button > .toolbarbutton-icon {
+            appearance: none !important;
+            background-color: color-mix(in srgb, currentColor 5%, transparent);
+            border-radius: var(--border-radius-circle, 100%);
+            padding: 4px !important;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: var(--icon-size-small, 16px);
+            -moz-context-properties: fill, stroke;
+            fill: currentColor;
+            stroke: currentColor;
+        }
+
+        .titlebar-button:hover > .toolbarbutton-icon {
+            background-color: color-mix(in srgb, currentColor 15%, transparent);
+        }
+
+        .titlebar-close > .toolbarbutton-icon {
+            background-image: url("../icons/gtk-window-close-symbolic.svg") !important;
+        }
+        .titlebar-min > .toolbarbutton-icon {
+            background-image: url("../icons/gtk-window-minimize-symbolic.svg") !important;
+        }
+        .titlebar-max > .toolbarbutton-icon {
+            background-image: url("../icons/gtk-window-maximize-symbolic.svg") !important;
+        }
+        .titlebar-restore > .toolbarbutton-icon {
+            background-image: url("../icons/gtk-window-restore-symbolic.svg") !important;
+        }
+    }
 }
 
 /* Linux GTK controls on right */
 @media (-moz-gtk-csd-available) and (not (-moz-gtk-csd-reversed-placement)) {
-  .titlebar-buttonbox-container {
-    padding-right: 4px;
-  }
-
-  /* Compact border controls when both top & right panels are hidden */
-  #main-window:is([titlepreface*="​"][titlepreface*="‌"], [titlepreface*="‍"]):not([customizing]) {
     .titlebar-buttonbox-container {
-      opacity: calc(var(--hide-bar-opct) / 2);
-      right: 5px;
-      top: 0px;
-      height: var(--margin);
-
-      &:hover {
-        opacity: 1;
-      }
+        padding-right: 4px;
     }
 
-    .titlebar-button {
-      margin: 0px !important;
+    /* Compact border controls when both top & right panels are hidden */
+    #main-window:is(
+            [titlepreface*="​"][titlepreface*="‌"],
+            [titlepreface*="‍"]
+        ):not([customizing]) {
+        .titlebar-buttonbox-container {
+            opacity: calc(var(--hide-bar-opct) / 2);
+            right: 5px;
+            top: 0px;
+            height: var(--margin);
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+
+        .titlebar-button {
+            margin: 0px !important;
+        }
+
+        @supports not -moz-bool-pref("shyfox.force.native.controls") {
+            .titlebar-button > .toolbarbutton-icon {
+                border-radius: 0 !important;
+                padding: 0 !important;
+                height: var(--margin) !important;
+            }
+        }
+
+        @supports -moz-bool-pref("shyfox.force.native.controls") {
+            .titlebar-buttonbox-container {
+                top: -6px;
+                height: calc(var(--margin) + 6px);
+            }
+        }
     }
 
-    @supports not -moz-bool-pref("shyfox.force.native.controls") {
-      .titlebar-button > .toolbarbutton-icon {
-        border-radius: 0 !important;
-        padding: 0 !important;
-        height: var(--margin) !important;
-      }
+    /* Vertical orientation when right toolbar is shown & navbar hidden */
+    #main-window:not([titlepreface*="​"])[titlepreface*="‌"]:not(
+            [customizing]
+        ) {
+        --buttonbox-right-wdt: 0px !important;
+        --buttonbox-right-hgt: calc(
+            35px + var(--window-control-gtk-max-wdt) +
+                var(--window-control-gtk-min-wdt)
+        );
+
+        .titlebar-buttonbox {
+            display: flex;
+            flex-direction: column-reverse;
+            top: -6px;
+
+            & * {
+                margin-block: 3px !important;
+            }
+        }
     }
-
-    @supports -moz-bool-pref("shyfox.force.native.controls") {
-      .titlebar-buttonbox-container {
-        top: -6px;
-        height: calc(var(--margin) + 6px);
-      }
-    }
-  }
-
-  /* Vertical orientation when right toolbar is shown & navbar hidden */
-  #main-window:not([titlepreface*="​"])[titlepreface*="‌"]:not([customizing]) {
-    --buttonbox-right-wdt: 0px !important;
-    --buttonbox-right-hgt: calc(35px + var(--window-control-gtk-max-wdt) + var(--window-control-gtk-min-wdt));
-
-    .titlebar-buttonbox {
-      display: flex;
-      flex-direction: column-reverse;
-      top: -6px;
-
-      & * {
-        margin-block: 3px !important;
-      }
-    }
-  }
 }
 
 /* macOS */
 @media (-moz-platform: macos) {
-  :root {
-    --window-control-wdt: var(--window-controls-size, 76px);
-  }
+    :root {
+        --window-control-wdt: var(--window-controls-size, 76px);
+    }
 }
 
 /*
@@ -245,55 +270,58 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
 */
 
 @media (-moz-gtk-csd-reversed-placement), (-moz-platform: macos) {
-  :root {
-    --buttonbox-right-wdt: 0px;
-    --buttonbox-right-hgt: 0px;
+    :root {
+        --buttonbox-right-wdt: 0px;
+        --buttonbox-right-hgt: 0px;
 
-    --buttonbox-left-wdt: var(--window-control-wdt);
-    --buttonbox-left-hgt: 35px;
+        --buttonbox-left-wdt: var(--window-control-wdt);
+        --buttonbox-left-hgt: 35px;
 
-    --nav-rgt-btnbx-margin: 0px;
-    --nav-rgt-btnbx-button: 0px;
+        --nav-rgt-btnbx-margin: 0px;
+        --nav-rgt-btnbx-button: 0px;
 
-    --nav-lft-btnbx-margin: var(--margin);
-    --nav-lft-btnbx-button: var(--toolbar-button-wdt);
-  }
+        --nav-lft-btnbx-margin: var(--margin);
+        --nav-lft-btnbx-button: var(--toolbar-button-wdt);
+    }
 
-  .titlebar-buttonbox-container {
-    padding-left: 3px;
-    left: 0px;
-    right: auto !important;
-  }
-
-  #main-window:is([titlepreface*="᠎"][titlepreface*="‌"], [titlepreface*="‍"]):not([customizing]) {
     .titlebar-buttonbox-container {
-      opacity: calc(var(--hide-bar-opct) / 2);
-      left: 5px;
-      top: 0px;
-      height: var(--margin);
-
-      &:hover {
-        opacity: 1;
-      }
+        padding-left: 3px;
+        left: 0px;
+        right: auto !important;
     }
 
-    .titlebar-button {
-      margin: 0px !important;
-    }
+    #main-window:is(
+            [titlepreface*="᠎"][titlepreface*="‌"],
+            [titlepreface*="‍"]
+        ):not([customizing]) {
+        .titlebar-buttonbox-container {
+            opacity: calc(var(--hide-bar-opct) / 2);
+            left: 5px;
+            top: 0px;
+            height: var(--margin);
 
-    @supports not -moz-bool-pref("shyfox.force.native.controls") {
-      .titlebar-button > .toolbarbutton-icon {
-        border-radius: 0 !important;
-        padding: 0 !important;
-        height: var(--margin) !important;
-      }
-    }
+            &:hover {
+                opacity: 1;
+            }
+        }
 
-    @supports -moz-bool-pref("shyfox.force.native.controls") {
-      .titlebar-buttonbox-container {
-        top: -6px;
-        height: calc(var(--margin) + 6px);
-      }
+        .titlebar-button {
+            margin: 0px !important;
+        }
+
+        @supports not -moz-bool-pref("shyfox.force.native.controls") {
+            .titlebar-button > .toolbarbutton-icon {
+                border-radius: 0 !important;
+                padding: 0 !important;
+                height: var(--margin) !important;
+            }
+        }
+
+        @supports -moz-bool-pref("shyfox.force.native.controls") {
+            .titlebar-buttonbox-container {
+                top: -6px;
+                height: calc(var(--margin) + 6px);
+            }
+        }
     }
-  }
 }
