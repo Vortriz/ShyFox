@@ -82,7 +82,7 @@ Scoped to #main-window so Nova chrome tokens and state selectors never leak onto
 
 #main-window {
     /* Theme colors */
-    --bg-col: #1c1b22; /* This has been hardcoded to match with the default dark theme. */
+    --bg-col: var(--sidebar-background-color);
     --tb-col: var(
         --toolbar-background-color,
         var(--toolbar-bgcolor, var(--bg-col))

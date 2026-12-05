@@ -12,8 +12,7 @@ Styles for Sidebery extension
     /* wrap start */
 
     #root {
-        --toolbar-bg: transparent !important;
-        --frame-bg: transparent !important;
+        --frame-bg: var(--toolbar-background-color) !important;
     }
 
     :root {
@@ -124,7 +123,7 @@ Styles for Sidebery extension
         margin-bottom: 0px !important;
     }
 
-    /* 
+    /*
 
 --- OTHER -------------------------------------------------------------------------------------------------------------------------------------------
 
