@@ -107,6 +107,12 @@ Styles for Sidebery extension
         height: var(--pin-favicon-size) !important;
     }
 
+    .Tab[data-pin="true"] .fav {
+        position: absolute !important;
+        inset: 0 !important;
+        margin: auto !important;
+    }
+
     /* shadow, outline and background */
     .Tab[data-pin="true"] .body {
         border: 1px solid var(--s-frame-bg) !important;
@@ -116,11 +122,6 @@ Styles for Sidebery extension
     /* selected tab outline */
     .Tab[data-pin="true"][data-active="true"] .body {
         border: 1px solid var(--s-frame-fg) !important;
-    }
-
-    /* remove bottom margin */
-    .PinnedTabsBar {
-        margin-bottom: 0px !important;
     }
 
     /*
