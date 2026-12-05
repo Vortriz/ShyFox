@@ -39,7 +39,7 @@ Styles for Sidebery extension
         --tabs-inner-gap: calc(var(--margin) / 2) !important;
         --tabs-border-radius: var(--big-rounding) !important;
 
-        @supports -moz-bool-pref("shyfox.fill.accent.with.icons.fill.color") {
+        @media -moz-pref("shyfox.fill.accent.with.icons.fill.color") {
             --shy-color: var(
                 --s-toolbar-fg,
                 var(--shy-accent-color)

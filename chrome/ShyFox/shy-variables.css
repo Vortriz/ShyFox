@@ -65,7 +65,7 @@ User-configurable variables and Nova design-token mappings.
     --shy-color: var(--shy-accent-color);
 }
 
-@supports -moz-bool-pref("shyfox.fill.accent.with.icons.fill.color") {
+@media -moz-pref("shyfox.fill.accent.with.icons.fill.color") {
     :root,
     #screenshots-component * {
         --shy-color: var(

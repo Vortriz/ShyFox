@@ -30,7 +30,7 @@ menupopup > :is(menuitem, menu) {
     }
 }
 
-@supports -moz-bool-pref("shyfox.larger.context.menu") {
+@media -moz-pref("shyfox.larger.context.menu") {
     menupopup > :is(menuitem, menu) > * {
         padding: 5px 0px !important;
     }
@@ -54,7 +54,7 @@ menupopup > :is(menuitem, menu) {
 --- UNIFIED EXTENSIONS MENU ------------------------------------------------------------------------------------------
 */
 
-@supports not -moz-bool-pref("shyfox.disable.compact.unified.extensions") {
+@media not -moz-pref("shyfox.disable.compact.unified.extensions") {
     #unified-extensions-view {
         --uei-icon-size: 24px;
         --extensions-in-row: 4;

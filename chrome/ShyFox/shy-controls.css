@@ -63,7 +63,7 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
 }
 
 /* Remove window controls via about:config toggle */
-@supports -moz-bool-pref("shyfox.remove.window.controls") {
+@media -moz-pref("shyfox.remove.window.controls") {
     #main-window {
         --window-control-wdt: 0px !important;
         --buttonbox-left-hgt: 0px !important;
@@ -161,7 +161,7 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
         padding: 0 !important;
     }
 
-    @supports not -moz-bool-pref("shyfox.force.native.controls") {
+    @media not -moz-pref("shyfox.force.native.controls") {
         .titlebar-button > .toolbarbutton-icon {
             appearance: none !important;
             background-color: color-mix(in srgb, currentColor 5%, transparent);
@@ -220,7 +220,7 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
             margin: 0px !important;
         }
 
-        @supports not -moz-bool-pref("shyfox.force.native.controls") {
+        @media not -moz-pref("shyfox.force.native.controls") {
             .titlebar-button > .toolbarbutton-icon {
                 border-radius: 0 !important;
                 padding: 0 !important;
@@ -228,7 +228,7 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
             }
         }
 
-        @supports -moz-bool-pref("shyfox.force.native.controls") {
+        @media -moz-pref("shyfox.force.native.controls") {
             .titlebar-buttonbox-container {
                 top: -6px;
                 height: calc(var(--margin) + 6px);
@@ -309,7 +309,7 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
             margin: 0px !important;
         }
 
-        @supports not -moz-bool-pref("shyfox.force.native.controls") {
+        @media not -moz-pref("shyfox.force.native.controls") {
             .titlebar-button > .toolbarbutton-icon {
                 border-radius: 0 !important;
                 padding: 0 !important;
@@ -317,7 +317,7 @@ Styles for Min / Max / Restore / Close buttons across platforms (Linux GTK, Wind
             }
         }
 
-        @supports -moz-bool-pref("shyfox.force.native.controls") {
+        @media -moz-pref("shyfox.force.native.controls") {
             .titlebar-buttonbox-container {
                 top: -6px;
                 height: calc(var(--margin) + 6px);

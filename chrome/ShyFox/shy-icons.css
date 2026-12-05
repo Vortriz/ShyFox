@@ -30,7 +30,7 @@ Custom icons for bookmarks toolbar, monochrome extensions, AppMenu, and context 
 --- MONOCHROME EXTENSION TOOLBAR ICONS -------------------------------------------------------------------------------
 */
 
-@supports -moz-bool-pref("shyfox.enable.ext.mono.toolbar.icons") {
+@media -moz-pref("shyfox.enable.ext.mono.toolbar.icons") {
     :is(
             .webextension-browser-action,
             .eom-addon-button
@@ -113,7 +113,7 @@ Custom icons for bookmarks toolbar, monochrome extensions, AppMenu, and context 
 --- MONOCHROME EXTENSION CONTEXT & SIDEBAR ICONS ---------------------------------------------------------------------
 */
 
-@supports -moz-bool-pref("shyfox.enable.ext.mono.context.icons") {
+@media -moz-pref("shyfox.enable.ext.mono.context.icons") {
     #contentAreaContextMenu,
     #toolbar-context-menu,
     #unified-extensions-context-menu {
@@ -488,7 +488,7 @@ Custom icons for bookmarks toolbar, monochrome extensions, AppMenu, and context 
     }
 }
 
-@supports -moz-bool-pref("shyfox.enable.context.menu.icons") {
+@media -moz-pref("shyfox.enable.context.menu.icons") {
     #contentAreaContextMenu {
         & > #context-back {
             background-image: url("chrome://browser/skin/back.svg") !important;

@@ -48,7 +48,7 @@ Styles for extension popups, Firefox Screenshots UI, Simple Translate, and Adapt
 }
 
 /* Simple Translate icon */
-@supports -moz-bool-pref("shyfox.enable.ext.mono.context.icons") {
+@media -moz-pref("shyfox.enable.ext.mono.context.icons") {
     .simple-translate-button {
         background-image: none !important;
         &::before {
