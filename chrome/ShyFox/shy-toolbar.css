@@ -99,6 +99,11 @@ Right-edge vertical toolbar constructed from #TabsToolbar, #PanelUI-menu-button,
         padding: 3px !important;
     }
 
+    toolbarspring {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+    }
+
     #PlacesToolbar {
         width: 40px !important;
     }
@@ -139,6 +144,19 @@ Right-edge vertical toolbar constructed from #TabsToolbar, #PanelUI-menu-button,
             padding-inline-end: 35px !important;
             cursor: vertical-text !important;
         }
+    }
+}
+
+/* Expand docked toolbar to full height when flexible spaces (toolbarspring) are present */
+#main-window:not(:is([titlepreface*="​"], [titlepreface*="‍"]), [customizing])
+    #TabsToolbar:has(toolbarspring) {
+    height: calc(
+        100vh - var(--top-margin) - var(--bottom-margin) - var(--margin) * 2
+    );
+
+    & > .toolbar-items,
+    #TabsToolbar-customization-target {
+        height: 100% !important;
     }
 }
 
