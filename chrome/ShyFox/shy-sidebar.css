@@ -48,7 +48,10 @@ with dynamic switching via UserChrome Toggle Extended (`titlepreface`).
 
 /* Keep docked sidebar in #browser's flex flow so #tabbrowser-tabbox automatically resizes beside it */
 #main-window:not(:is([titlepreface*="᠎"], [titlepreface*="‍"])):not(
-        [customizing]
+        [customizing],
+        [popup-window],
+        [chromehidden~="toolbar"],
+        [inDOMFullscreen="true"]
     ) {
     #sidebar-box:not([hidden]) {
         position: relative !important;
@@ -99,11 +102,21 @@ with dynamic switching via UserChrome Toggle Extended (`titlepreface`).
     }
 }
 
+/* Hide sidebar completely in DOM fullscreen (e.g. YouTube fullscreen video) */
+#main-window[inDOMFullscreen="true"] #sidebar-box {
+    display: none !important;
+}
+
 /*
 --- FLOATING SIDEBAR (HIDING / CLEAN MODE VIA titlepreface) ----------------------------------------------------------
 */
 
-#main-window:is([titlepreface*="᠎"], [titlepreface*="‍"]):not([customizing]) {
+#main-window:is([titlepreface*="᠎"], [titlepreface*="‍"]):not(
+        [customizing],
+        [popup-window],
+        [chromehidden~="toolbar"],
+        [inDOMFullscreen="true"]
+    ) {
     #sidebar-box {
         position: fixed !important;
         box-sizing: border-box !important;
