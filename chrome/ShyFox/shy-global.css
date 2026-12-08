@@ -645,7 +645,7 @@ a {
 
 .urlbarView-row[selected] {
     background-color: var(--shy-accent-color) !important;
-    color: var(--button-text-color-primary, white) !important;
+    color: white !important;
 }
 
 .urlbarView-row[type="tabtosearch"]:not([selected])
