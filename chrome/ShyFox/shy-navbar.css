@@ -1,334 +1,380 @@
-/*== ShyFox Navbar ==================================================================================================================================
+/*== ShyFox Navbar ===================================================================================================
 
-Navigation bar on top of the window
+Top navigation bar (#nav-bar) and address bar (#urlbar) layout and auto-hide behavior.
 
-
---- JUST IMPORTANT THINGS ---------------------------------------------------------------------------------------------------------------------------
-
+--- LAYOUT & SPACING -------------------------------------------------------------------------------------------------
 */
 
-/* local variables */
-:root{
-  --navbar-real-wdt: var(--navbar-wdt);
+:root {
+    --navbar-real-wdt: var(--navbar-wdt);
 }
 
-/* if navbar is not hidden, this window is not floating popup and not in fullscreen video */
-#main-window:not(:is([titlepreface*="‌"], [titlepreface*="‍"])):not([popup-window], [chromehidden~="toolbar"]):not([inDOMFullscreen="true"]){
-  /* set top margin to navbar height */
-  --top-margin: calc(var(--toolbar-item-hgt)) !important;
+/* Reserve top viewport margin when navbar is shown */
+#main-window:not(:is([titlepreface*="‌"], [titlepreface*="‍"])):not(
+        [popup-window],
+        [chromehidden~="toolbar"]
+    ):not([inDOMFullscreen="true"]) {
+    --top-margin: var(--toolbar-item-hgt) !important;
 }
 
-/* padding tweak */
-.toolbaritem-combined-buttons:not([widget-type="button-and-view"], [widget-type="custom"]), .toolbaritem-menu-buttons {
-  margin-inline-end: var(--toolbar-start-end-padding) !important;
+.toolbaritem-combined-buttons:not(
+    [widget-type="button-and-view"],
+    [widget-type="custom"]
+),
+.toolbaritem-menu-buttons {
+    margin-inline-end: var(--toolbar-edge-padding) !important;
 }
-#nav-bar-overflow-button {margin-inline-end: calc(var(--toolbar-start-end-padding) / 2) !important;}
 
-/* limit items height */
-#nav-bar-customization-target > * {max-height: var(--toolbar-item-hgt) !important;}
-#nav-bar-customization-target {height: var(--toolbar-item-hgt) !important;}
+#nav-bar-overflow-button {
+    margin-inline-end: calc(var(--toolbar-edge-padding) / 2) !important;
+}
+
+#nav-bar-customization-target {
+    height: var(--toolbar-item-hgt) !important;
+
+    & > * {
+        max-height: var(--toolbar-item-hgt) !important;
+    }
+}
 
 #downloadsFooterButtons toolbarseparator {
-  margin-top: 6px !important;
-  padding-bottom: 2px !important;
-}
-
-/* 
-
---- NAVBAR SHOWN ------------------------------------------------------------------------------------------------------------------------------------
-
-*/
-
-#nav-bar{
-  position: fixed !important;
-  z-index: 3 !important;
-  
-  transition: var(--transition) !important;
-  
-  background-color: transparent !important;
-  border-top: 0px solid transparent !important;
-  
-  top: 0px;
-  left: var(--left-margin) !important;
-  right: auto !important;
-  
-  & > * {opacity: var(--dyn-opct);}
-}
-
-/* centered navbar text */
-#urlbar:not(:is(
-  [breakout][breakout-extend],
-  :focus-within
-) ) {
-  #urlbar-input {text-align: center !important}
-}
-
-/* tab loading progress in urlbar background */
-#main-window:not([customizing]):not([titlepreface*="‌"]):has(.tabbrowser-tab[selected][busy]) #urlbar:not([breakout-extend]) #urlbar-background{
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--shy-color) 10%, transparent) 0 var(--shy-tab-load-pcent),
-    color-mix(in srgb, var(--bt-col) 10%, transparent) var(--shy-tab-load-pcent) 100%
-  ) !important;
-}
-
-/* space for window controls and magic width calculations (это пиздец) */
-#main-window:not([customizing])[titlepreface*="​"]:not(:is([titlepreface*="‌"], [titlepreface*="‍"])){
-  #nav-bar{
-    margin-right: calc(var(--buttonbox-right-wdt) - var(--nav-rgt-btnbx-margin));
-    width: calc(
-      100vw
-      - var(--left-margin)
-      - var(--right-margin)
-      - var(--buttonbox-right-wdt) 
-      + var(--nav-rgt-btnbx-margin)
-    ) !important;
-  }
-}
-
-#main-window:not([customizing]):not([titlepreface*="​"]):not(:is([titlepreface*="‌"], [titlepreface*="‍"])){
-  #nav-bar{
-    margin-right: calc(var(--buttonbox-right-wdt) - var(--nav-rgt-btnbx-button));
-    width: calc(
-      100vw
-      - var(--left-margin)
-      - var(--right-margin)
-      - var(--buttonbox-right-wdt) 
-      + var(--nav-rgt-btnbx-button)
-    ) !important;
-  }
-}
-
-#main-window:not([customizing])[titlepreface*="᠎"]:not(:is([titlepreface*="‌"], [titlepreface*="‍"])){
-  #nav-bar{
-    margin-left: calc(var(--buttonbox-left-wdt) - var(--nav-lft-btnbx-margin));
-    width: calc(
-      100vw
-      - var(--left-margin)
-      - var(--right-margin)
-      - var(--buttonbox-left-wdt) 
-      + var(--nav-lft-btnbx-margin)
-      - var(--buttonbox-right-wdt) 
-      + var(--nav-rgt-btnbx-button)
-    ) !important;
-  }
-}
-
-#main-window:not([customizing])[titlepreface*="᠎"][titlepreface*="​"]:not(:is([titlepreface*="‌"], [titlepreface*="‍"])){
-  #nav-bar{
-    width: calc(
-      100vw
-      - var(--left-margin)
-      - var(--right-margin)
-      - var(--buttonbox-left-wdt) 
-      + var(--nav-lft-btnbx-margin)
-      - var(--buttonbox-right-wdt) 
-      + var(--nav-rgt-btnbx-margin)
-    ) !important;
-  }
-}
-
-/* 
-
---- NAVBAR HIDDEN -----------------------------------------------------------------------------------------------------------------------------------
-
-*/
-
-
-/* activate style when navbar hidden or clean mode enabled (and not in customizing page) */
-#main-window:is([titlepreface*="‌"], [titlepreface*="‍"]):not([customizing]){
-  
-  #nav-bar{
-    overflow: visible !important;
-    z-index: 4 !important;
-    
-    border-radius: var(--big-rounding);
-    
-    width: var(--navbar-real-wdt) !important;
-    max-width: calc(
-      100vw 
-      - var(--left-margin)
-      - var(--right-margin)
-    );
-    
-    top: calc(
-      var(--margin) 
-      + var(--panel-hide-ldg) 
-      - var(--toolbar-item-hgt) 
-    );
-    
-    left: calc(
-      (
-        100vw 
-        - var(--navbar-real-wdt) 
-        + var(--left-margin) 
-        - var(--right-margin) 
-      ) / 2 
-    ) !important;
-    
-    /* make all panel content invisible (it will visible when hover) */
-    #nav-bar-customization-target > *:not(#unified-extensions-button),
-    #nav-bar-overflow-button
-    {
-       transition: var(--transition) !important;
-       opacity: 0 !important;
-    }
-    
-    /* hover target (invisible box between window edge and panel) */
-    #nav-bar-customization-target::before{
-      content: "";
-      position: absolute;
-      z-index: -999;
-      background-color: var(--debug-col);
-      height: 500%;
-      width: 100%;
-      bottom: 0px;
-    }
-    
-    /* indication bar (line on window edge) */
-    &::before{
-      content: "";
-      position: absolute;
-      transition: var(--transition);
-      
-      top: calc(
-        100% 
-        - var(--panel-hide-ldg) 
-        - var(--margin) 
-        + var(--hide-bar-padding)
-      );
-      
-      height: calc(var(--margin) - var(--hide-bar-padding) * 2);
-      width: calc(100% - var(--hide-bar-wdt-pad));
-      left: calc(var(--hide-bar-wdt-pad) / 2);
-      
-      border-radius: var(--rounding);
-      background-color: var(--bt-col);
-      opacity: var(--hide-bar-opct);
-    }
-  }
-  
-  /* tab loading progress bar */
-  &:has(.tabbrowser-tab[selected][busy]) #nav-bar::before{
-    background: linear-gradient(
-      to right,
-      var(--shy-color) 0 var(--shy-tab-load-pcent),
-      var(--bt-col) var(--shy-tab-load-pcent) 100%
-    ) !important;
-  }
-  
-  /* tab loading progress on whole panel */
-  &:has(.tabbrowser-tab[selected][busy]) #nav-bar::after{
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    z-index: -999;
-    width: 100%;
-    height: 100%;
-    bottom: 0px;
-    border-radius: var(--big-rounding);
-    opacity: 0;
-    background: linear-gradient(
-      to right,
-      var(--shy-color) 0 var(--shy-tab-load-pcent),
-      transparent var(--shy-tab-load-pcent) 100%
-    );
-  }
-  
-  /* hotfix */
-  #urlbar{
-    visibility: collapse;
-  }
-
-  #urlbar-container::before {
-    content: "";
-    width: 100%;
-    height: 100%;
-    border-radius: var(--rounding);
-    background-color: var(--toolbar-field-background-color);
-  }
-  
-  
-  /* show navbar on hover or focus */
-  &:has(
-    #nav-bar-customization-target:hover #unified-extensions-button:not(:hover),
-    #nav-bar-customization-target *:not(:is(#unified-extensions-button, #firefox-view-button))[open],
-    #nav-bar-customization-target #searchbar:focus-within,
-    #urlbar:focus-within,
-    #urlbar[breakout][breakout-extend],
-    #nav-bar-overflow-button[open],
-    #nav-bar-overflow-button:hover
-  ) {
-    #nav-bar{
-      
-      /* hotfix */
-      #urlbar{
-        visibility: visible !important;
-        transition: visibility 0s linear var(--trans-dur);
-        min-width: var(--urlbar-width) !important;
-      }
-
-      
-      top: calc(var(--top-margin) + var(--margin));
-      
-      background-color: var(--tb-col) !important;
-      
-      /* corners, shadow */
-      border: var(--outline) !important;
-      outline: var(--shadow) !important;
-      
-      #nav-bar-customization-target > *:not([disabled="true"]),
-      #nav-bar-overflow-button {opacity: 1 !important;}
-      #nav-bar-customization-target > *[disabled="true"] {opacity: 0.5 !important;}
-      
-      &::before {opacity: 0;}
-      &::after {opacity: 0.1;} /* opacity of tab load progress indicator */
-    }
-  }
-  
-  /* hide all  */
-  &[titlepreface*="‍"]{
-    #nav-bar-customization-target > *:not(#urlbar-container, #unified-extensions-button) {display: none !important;}
-  }
-  
-  /* adaptive navbar width */
-  @media (max-width: 1000px) {
-    #nav-bar{
-      --navbar-real-wdt: calc(
-        100vw 
-        - var(--margin) * 2
-        - var(--right-margin)
-        - var(--buttonbox-left-wdt)
-        - var(--buttonbox-right-wdt)
-      ) !important;
-      
-      max-width: none !important;
-      left: calc(
-        var(--margin)
-        + var(--buttonbox-left-wdt)
-      ) !important;
-    }
-  }
+    margin-top: 6px !important;
+    padding-bottom: 2px !important;
 }
 
 /*
-
---- CUSTOMIZING PAGE --------------------------------------------------------------------------------------------------------------------------------
-
+--- NAVBAR SHOWN -----------------------------------------------------------------------------------------------------
 */
 
-#main-window[customizing]{
-  #nav-bar{
-    left: 140px !important;
-    right: 140px !important;
-    
-    width: calc(100vw - 280px) !important;
-    
-    top: var(--margin) !important;
-    border-radius: var(--big-rounding) !important;
-    
+#nav-bar {
+    position: fixed !important;
+    z-index: 4 !important;
+    transition: var(--transition) !important;
     background-color: var(--bg-col) !important;
-  }
-  
-  #urlbar-background, #searchbar {background-color: var(--tb-col) !important;}
+    border-top: none !important;
+    top: 0px;
+    left: var(--left-margin) !important;
+    right: auto !important;
+
+    & > * {
+        opacity: var(--dyn-opct);
+    }
+}
+
+/* Center URL text when urlbar is unfocused/closed */
+#urlbar:not(
+        :is(
+            [focused],
+            [open],
+            [popover-open],
+            :popover-open,
+            [breakout-extend],
+            :focus-within,
+            :has(.urlbarView:popover-open)
+        )
+    )
+    #urlbar-input {
+    text-align: center !important;
+}
+
+/* Smooth ease-in/ease-out for extension identity label */
+#identity-box.extensionPage #identity-icon-label {
+    display: inline-block !important;
+    max-width: 0px !important;
+    opacity: 0 !important;
+    padding-inline: 0px !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    transition:
+        max-width 250ms ease-in-out 500ms,
+        opacity 250ms ease-in-out 500ms,
+        padding-inline 250ms ease-in-out 500ms !important;
+}
+
+#identity-box.extensionPage:hover #identity-icon-label {
+    max-width: 260px !important;
+    opacity: 1 !important;
+    padding-inline: 4px !important;
+}
+
+/* Tab loading progress inside urlbar background */
+#main-window:not([customizing]):not([titlepreface*="‌"]):has(
+        .tabbrowser-tab[selected][busy]
+    )
+    #urlbar:not(
+        [focused],
+        [open],
+        [popover-open],
+        :popover-open,
+        [breakout-extend],
+        :has(.urlbarView:popover-open)
+    )
+    > .urlbar-background {
+    background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--shy-color) 10%, transparent) 0
+            var(--shy-tab-load-pcent),
+        color-mix(in srgb, var(--bt-col) 10%, transparent)
+            var(--shy-tab-load-pcent) 100%
+    ) !important;
+}
+
+/* Reserve space for window controls & right vertical toolbar */
+#main-window:not([customizing]):not(
+        :is([titlepreface*="‌"], [titlepreface*="‍"])
+    ) {
+    --navbar-inset-start: 0px;
+    --navbar-inset-end: calc(
+        var(--buttonbox-right-wdt) - var(--nav-rgt-btnbx-button)
+    );
+
+    &[titlepreface*="​"] {
+        --navbar-inset-end: calc(
+            var(--buttonbox-right-wdt) - var(--nav-rgt-btnbx-margin)
+        );
+    }
+
+    &[titlepreface*="᠎"] {
+        --navbar-inset-start: calc(
+            var(--buttonbox-left-wdt) - var(--nav-lft-btnbx-margin)
+        );
+    }
+
+    #nav-bar {
+        margin-inline-start: var(--navbar-inset-start);
+        margin-inline-end: var(--navbar-inset-end);
+        width: calc(
+            100vw - var(--left-margin) - var(--right-margin) -
+                var(--navbar-inset-start) - var(--navbar-inset-end)
+        ) !important;
+    }
+}
+
+/*
+--- NAVBAR HIDDEN (AUTO-HIDE & HOVER-REVEAL) -------------------------------------------------------------------------
+*/
+
+#main-window:is([titlepreface*="‌"], [titlepreface*="‍"]):not([customizing]) {
+    #nav-bar {
+        overflow: visible !important;
+        z-index: 5 !important;
+        -moz-window-dragging: no-drag;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        height: var(--toolbar-item-hgt) !important;
+        border-radius: var(--big-rounding);
+        width: var(--navbar-real-wdt) !important;
+        max-width: calc(100vw - var(--left-margin) - var(--right-margin));
+        top: calc(
+            var(--margin) + var(--panel-hide-ldg) - var(--toolbar-item-hgt)
+        );
+        left: calc(
+            (
+                    100vw - var(--navbar-real-wdt) + var(--left-margin) -
+                        var(--right-margin)
+                ) /
+                2
+        ) !important;
+
+        #nav-bar-customization-target > *:not(#unified-extensions-button),
+        #nav-bar-overflow-button {
+            transition: var(--transition) !important;
+            opacity: 0 !important;
+        }
+
+        /* Invisible hover hitbox covering the top edge trigger zone and expanded gap */
+        #nav-bar-customization-target::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            background-color: var(--debug-col);
+            left: 0px;
+            bottom: 0px;
+            width: 100%;
+            top: calc(
+                -1 * (var(--top-margin) + var(--margin) + var(--panel-hide-ldg))
+            );
+            -moz-window-dragging: no-drag;
+        }
+
+        /* Top edge indicator bar */
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            transition: var(--transition);
+            top: calc(
+                100% - var(--panel-hide-ldg) - var(--margin) +
+                    var(--hide-bar-padding)
+            );
+            height: calc(var(--margin) - var(--hide-bar-padding) * 2);
+            width: calc(100% - var(--hide-bar-wdt-pad));
+            left: calc(var(--hide-bar-wdt-pad) / 2);
+            border-radius: var(--rounding);
+            background-color: var(--bt-col);
+            opacity: var(--hide-bar-opct);
+            -moz-window-dragging: no-drag;
+        }
+    }
+
+    /* Tab loading progress on edge indicator bar */
+    &:has(.tabbrowser-tab[selected][busy]) #nav-bar::before {
+        background: linear-gradient(
+            to right,
+            var(--shy-color) 0 var(--shy-tab-load-pcent),
+            var(--bt-col) var(--shy-tab-load-pcent) 100%
+        ) !important;
+    }
+
+    /* Subtle tab loading progress wash on revealed navbar */
+    &:has(.tabbrowser-tab[selected][busy]) #nav-bar::after {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        z-index: -1;
+        inset: 0;
+        border-radius: var(--big-rounding);
+        opacity: 0;
+        background: linear-gradient(
+            to right,
+            color-mix(in srgb, var(--shy-color) 10%, transparent) 0
+                var(--shy-tab-load-pcent),
+            transparent var(--shy-tab-load-pcent) 100%
+        );
+    }
+
+    /* Keep #urlbar focusable via Ctrl+L when navbar is hidden */
+    #urlbar:not(
+            :is(
+                [focused],
+                [open],
+                [popover-open],
+                :popover-open,
+                [breakout-extend],
+                :focus-within
+            )
+        ):not(:has(.urlbarView:popover-open)) {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Ensure #urlbar-container reveals immediately on Ctrl+L / urlbar focus */
+    &:is(
+            :has(
+                #urlbar:is(
+                    [focused],
+                    [open],
+                    [popover-open],
+                    :popover-open,
+                    [breakout-extend],
+                    :focus-within
+                )
+            ),
+            :has(#urlbar .urlbarView:popover-open)
+        )
+        #nav-bar-customization-target
+        > #urlbar-container {
+        opacity: 1 !important;
+        transition: none !important;
+    }
+
+    /* Reveal navbar on hover (indicator bar, edge hitbox, or controls), open popup, or urlbar focus */
+    &:is(
+        :has(#nav-bar:hover):not(
+            :has(#PanelUI-button:hover, #unified-extensions-button:hover)
+        ),
+        :has(
+            #nav-bar-customization-target
+                *:not(:is(#unified-extensions-button, #firefox-view-button)):is(
+                    [open],
+                    [aria-expanded="true"]
+                )
+        ),
+        :has(
+            #nav-bar-customization-target
+                :is(#searchbar, #searchbar-new):focus-within
+        ),
+        :has(
+            #urlbar:is(
+                :focus-within,
+                [focused],
+                [open],
+                [popover-open],
+                :popover-open,
+                [breakout-extend]
+            )
+        ),
+        :has(#urlbar .urlbarView:popover-open),
+        :has(#nav-bar-overflow-button:is([open], :hover))
+    ) {
+        #nav-bar {
+            #urlbar {
+                opacity: 1 !important;
+                pointer-events: auto !important;
+                min-width: var(--urlbar-container-min-width, 200px) !important;
+            }
+
+            top: calc(var(--top-margin) + var(--margin)) !important;
+            background-color: var(--bg-col) !important;
+            border: var(--outline) !important;
+            outline: var(--shadow) !important;
+
+            #nav-bar-customization-target > *:not([disabled="true"]),
+            #nav-bar-overflow-button {
+                opacity: 1 !important;
+            }
+            #nav-bar-customization-target > *[disabled="true"] {
+                opacity: 0.5 !important;
+            }
+
+            &::before {
+                opacity: 0;
+            }
+            &::after {
+                opacity: 1;
+            }
+        }
+    }
+
+    /* Clean Mode: keep only urlbar & extensions anchor */
+    &[titlepreface*="‍"] {
+        #nav-bar-customization-target
+            > *:not(#urlbar-container, #unified-extensions-button) {
+            display: none !important;
+        }
+    }
+
+    /* Adaptive navbar width on narrow windows */
+    @media (max-width: 1000px) {
+        #nav-bar {
+            --navbar-real-wdt: calc(
+                100vw - var(--margin) * 2 - var(--right-margin) -
+                    var(--buttonbox-left-wdt) - var(--buttonbox-right-wdt)
+            ) !important;
+            max-width: none !important;
+            left: calc(var(--margin) + var(--buttonbox-left-wdt)) !important;
+        }
+    }
+}
+
+/*
+--- CUSTOMIZE MODE ---------------------------------------------------------------------------------------------------
+*/
+
+#main-window[customizing] {
+    #nav-bar {
+        left: 140px !important;
+        right: 140px !important;
+        width: calc(100vw - 280px) !important;
+        top: var(--margin) !important;
+        border-radius: var(--big-rounding) !important;
+        background-color: var(--bg-col) !important;
+    }
+
+    .urlbar-background,
+    #searchbar,
+    #searchbar-new {
+        background-color: var(--tb-col) !important;
+    }
 }
